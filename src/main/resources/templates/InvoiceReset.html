@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>INVOICE RESET PAGE</title>
+	<!--bootsrap-->
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+		
+		<!-- Fonts -->
+		  <link href="https://fonts.googleapis.com" rel="preconnect">
+		  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+		  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;
+		      0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;
+			  0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;
+			  0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" 
+			  rel="stylesheet">
+			  
+		 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>	  
+
+		<!--  Bootstrap Icons -->
+	    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+		
+		<!--main.css-->
+		<link href="css/invoiceReset.css" rel="stylesheet">
+		
+  </head>
+  <body>
+	<nav class="navbar navbar-expand-lg ">
+		   <div class="container-fluid">
+			  <a class="navbar-brand" href="#">
+			    <img th:src="@{images/logo.png}" alt="logo">
+			  </a>
+		        <ul class="navbar-nav ms-auto">
+				  <li class="nav-item">
+				  	 <a class="nav-link" th:href="@{/invoice}">Back</a>
+				  </li>
+		        </ul>
+		    </div>
+    </nav>
+	
+	
+	<main class="container">
+		<div class="card" >
+			<div th:if="${res != null}"
+			     class="alert alert-dismissible fade show mt-3"
+			     th:classappend="${res == 'ALREADY IN DB'} ? ' alert-danger' : ' alert-success'"
+			     role="alert">
+
+			    <span th:text="${res}"></span>
+			    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+			</div>
+			<h4>Need to change anything,</h4>
+			<section class="search">
+				<div>
+				   <form th:action="@{/invoiceSearch}" th:object="${getidDto}" method="post">
+				        <div class="mb-3">
+				            <label class="form-label">Find Invoice ID:</label>
+				            <input type="text" class="form-control" th:field="*{invoice_id}" required>
+				            <span class="text-danger mt-1" th:if="${#fields.hasErrors('invoice_id')}"
+				                  th:errors="*{invoice_id}">
+				            </span>
+				        </div>
+				        <button type="submit" class="btn btn-primary">SEARCH</button>
+				    </form>
+				</div>
+				<div  class="show-card card  mb-2">
+				   <form th:object="${updateDto}" method="post">
+					
+					    <label class="form-label">Invoice ID:</label>
+						<input type="text" th:field="*{invoice_id}" class="form-control" readonly>
+						
+						<label class="form-label">Booking ID:</label>
+						<input type="text" th:field="*{booking_id}" class="form-control" readonly>
+						
+						<label class="form-label">Basic Amount:</label>
+						<input type="text" th:field="*{basic_amount}" class="form-control" readonly>
+						
+						<label class="form-label">Invoice Date:</label>
+						<input type="text" th:field="*{invoice_date}"  class="form-control" readonly>
+																
+				  </form>		
+				 
+				</div>		
+			</section>
+			<hr>
+			<section class="update">
+				<div>
+					<h4>Update Invoice Information</h4>
+					<form th:action="@{/invoiceUpdate}" th:object="${updateDto}" method="post">
+						<div class="mb-3">
+						    <label class="form-label">INVOICE ID:</label>
+						    <input type="text" class="form-control"
+						           th:field="*{invoice_id}" readonly>
+						</div>
+						
+						 <div class="mb-3">
+						    <label for="booking_id" class="form-label">BOOKING ID:</label>
+						    <input type="text" class="form-control"  th:field="*{booking_id}">
+							<span th:if="${#fields.hasErrors('booking_id')}" th:errors="*{booking_id}"  
+													 class="text-danger"> </span>
+						  </div>
+						  
+						  <div class="mb-3">
+		  				    <label for="basic_amount" class="form-label">BASIC AMOUNT:</label>
+		  				    <input type="number" class="form-control" th:field="*{basic_amount}" >
+							<span th:if="${#fields.hasErrors('basic_amount')}" th:errors="*{basic_amount}"  
+																	 class="text-danger"> </span>
+		  				  </div>
+		  				 
+						  <div class="mb-3">
+	  	  				    <label for="invoice_date" class="form-label">INVOICE DATE</label>
+	  	  				    <input type="date" class="form-control" th:field="*{invoice_date}" >
+	  						<span th:if="${#fields.hasErrors('invoice_date')}" th:errors="*{invoice_date}"  
+	  																 class="text-danger"> </span>
+	  	  				  </div>
+						  	  				 
+						 <button class="btn btn-primary" type="submit">UPDATE</button>
+						</form>
+				</div>	
+		    </section>
+			</hr>
+			<section class="delete">
+				<form th:action="@{/invoiceDelete}" method="post"
+				 onsubmit="return confirm('Are you sure you want to delete this invoice?');">
+					<h5>DELETE HERE</h5>
+				    <div class="mb-3">
+					    <label class="form-label">Booking ID:</label>
+					    <input type="text"  name="invoice_id" class="form-control">
+					</div>
+					<button type="submit" class="btn btn-danger">DELETE</button>	
+				</form>		
+		    </section>
+		</div>	
+	</main>
+	<!-- Bootstrap JS  -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
